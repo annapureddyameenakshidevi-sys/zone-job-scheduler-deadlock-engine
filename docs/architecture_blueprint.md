@@ -16,12 +16,14 @@ Reasons:
 4. **Reduced single point of failure:** The architecture can use multiple dashboard/API instances and replicated cloud storage rather than depending on one controller.
 
 ### Flow A — real-time public-safety alert
+Communication mode: Synchronous.** The zone controller waits for an acknowledgement from the dashboard/API so that a real-time public-safety alert is confirmed as received.
 
 `Zone Controller -> HTTPS/TLS -> Smart City Operations Dashboard`
 
 HTTPS is selected because this is an application-level alert that needs confidentiality, integrity and authenticated server communication. HTTPS also fits dashboard/API communication and is easy to operate through standard cloud load balancers.
 
 ### Flow B — full-day sensor log archival
+Communication mode: Asynchronous.** The zone controller publishes sensor-log messages without waiting for the cloud archival process to finish, which is appropriate for large, non-real-time data uploads.
 
 `Zone Controller -> MQTT over TLS -> Cloud ingestion -> Object storage`
 
